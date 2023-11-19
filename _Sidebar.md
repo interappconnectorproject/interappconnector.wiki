@@ -1,3 +1,5 @@
+# Navigation
+
 - Getting started
   - Testing and QAP (Quality Assurance Plan)
 - Create Commands
@@ -7,8 +9,8 @@
 - Define arguments
   - [Argument basics](https://github.com/interappconnectorproject/interappconnector/wiki/Argument-definition-basics)
   - [Shared arguments between different commands](https://github.com/interappconnectorproject/interappconnector/wiki/Share-arguments-between-different-commands)
-  - Argument aliases
-  - Argument description
-  - Exclude an argument from argument list
+  - [Argument aliases](https://github.com/interappconnectorproject/interappconnector/wiki/Argument-aliases)
+  - [Argument description](https://github.com/interappconnectorproject/interappconnector/wiki/Argument-description)
+  - [Exclude an argument from argument list](https://github.com/interappconnectorproject/interappconnector/wiki/Exclude-an-argument-from-argument-list)
   - Use enumerations as argument
   - Use custom object as argument
