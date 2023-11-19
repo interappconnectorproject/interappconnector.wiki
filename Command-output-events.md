@@ -74,7 +74,7 @@ For this example you are using Visual Studio 2022 and you are creating:
 - A project library that contains the commands
 - A console application that will be used to call the command via cli
 
-For this example it is assumed that you have learned [what is a command and how to implement it]()
+For this example it is assumed that you have learned [what is a command and how to implement it](https://github.com/interappconnectorproject/interappconnector/wiki/Command-basics)
 
 Follow this steps to complete this example:
 
