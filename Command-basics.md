@@ -1,5 +1,3 @@
-# Command Basics
-
 In this section there are information about how to create commands using the library. In partcular, the topics covered in this section are:
 
 - Commands definition
