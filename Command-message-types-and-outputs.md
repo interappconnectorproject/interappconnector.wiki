@@ -1,5 +1,3 @@
-# Messages 
-
 The library generates outputs and messages with a common format that can be parsed and evaluated by other software components (it could be a module or an external application). You can also choose to change the way this messages are shown or add actions (for example you can decide to log an error in a database)
 
 In this page you will find information about
