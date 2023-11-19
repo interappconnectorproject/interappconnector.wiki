@@ -1,5 +1,3 @@
-# Share arguments between different commands
-
 In this page you will find information about how to:
 
 - share the same arguments between different commands
