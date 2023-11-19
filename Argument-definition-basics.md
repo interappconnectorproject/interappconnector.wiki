@@ -1,5 +1,3 @@
-# Overview
-
 In the previous section you have seen how to define and manage commands using the InterAppConnector library. If you haven't read it or you don't know how to creae a command, it is strongly suggested that you start from [Command basics](https://github.com/interappconnectorproject/interappconnector/wiki/Command-basics)
 
 In this section, you will learn how to declare arguments and parameters in a command. In particular, you will learn:
