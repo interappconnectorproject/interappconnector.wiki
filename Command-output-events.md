@@ -1,5 +1,3 @@
-# Overview
-
 In Message types and outputs page it is described how to return different message types from an application using this library. It is described also the format of each message and how use them.
 
 InterAppConnector provides also some events related to outputs that are raised when a command output is invoked.
