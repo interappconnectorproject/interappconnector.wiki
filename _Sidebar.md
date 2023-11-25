@@ -13,4 +13,4 @@
   - [Argument description](https://github.com/interappconnectorproject/interappconnector/wiki/Argument-description)
   - [Exclude an argument from argument list](https://github.com/interappconnectorproject/interappconnector/wiki/Exclude-an-argument-from-argument-list)
   - [Use enumerations as argument](https://github.com/interappconnectorproject/interappconnector/wiki/Use-enumerations-as-argument)
-  - Use custom objects as argument
+  - [Use objects and structs as argument type](https://github.com/interappconnectorproject/interappconnector/wiki/Use-objects-as-the-type-of-the-argument)
