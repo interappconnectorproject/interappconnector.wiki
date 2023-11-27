@@ -95,6 +95,30 @@ If you want to define a property called `UserNumber` of type `Example` and use i
 
 You can also add your `ParseExact` method if you want to parse your string in the same way described above
 
+# Define mandatory and optional arguments of type object
+
+It is also possible to define optional and mandatory arguments. However there is a slight difference respect to other types.
+InterAppConnector consider nullable objects as optional arguments. So if the type is passed by value (for instance structures, numbers, booleans and so on) is nullable, the argument is optional, otherwise it is mandatory. For example if you want to define as arguments two numbers, one mandatory an one optional you have to write the following code:
+
+```csharp
+public int MandatoryNumber {get; set;}
+public int? OptionalNumber {get; set;}
+```
+
+The first argument, `mandatorynumber` is mandatory because the property `MandatoryNumber` does not accept `null` values, while the last one does, so it is optional.
+
+Object types are passed by reference, so they can accept `null` values. For this reason it is not possible to use the method described above.
+Instead, if you want to define a mandatory argument, you have to assign a value to the respective property, otherwise it is considered as optional.
+
+For example if you want to define as arguments two numbers, one mandatory an one optional you have to write the following code:
+
+```csharp
+public string MandatoryString {get; set;} = string.Empty;
+public string OptionalString {get; set;}
+```
+
+The first argument, `mandatorystring` is mandatory because the property `MandatoryString` is not `null`, while the last one has its default value, `null`, so it is optional.
+
 # Example
 
 In this example, you are creating a simple user management application that has two commands
@@ -128,9 +152,9 @@ Follow these steps to complete this example:
         {
             public class UserManagerDataModel
             {
-                public string UserCode { get; set; }
+                public string UserCode { get; set; } = string.Empty;
                 public string FileLocation { get; set; }
-                public string? Name { get; set; }
+                public string Name { get; set; }
             }
         }
         ```
@@ -226,9 +250,9 @@ Follow these steps to complete this example:
         {
             public class UserManagerDataModel
             {
-                public Guid UserCode { get; set; }
+                public Guid UserCode { get; set; } = Guid.NewGuid();
 
-                public FileInfo FileLocation { get; set; }
+                public FileInfo FileLocation { get; set; } = new FileInfo(@".\");
 
                 [MandatoryForCommand(typeof(CreateUserCommand))]
                 [CustomInputString("lllnnnn")]
