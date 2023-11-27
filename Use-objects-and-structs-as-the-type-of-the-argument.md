@@ -7,7 +7,7 @@ In this page you will see how to
 - create a custom object and use it as argument 
 - implememt it throught an example
 
-# How to define objects as command arguments
+# How to define objects and structures as command arguments
 
 InterAppConnector provides the possibility to use some object types that already exists in .net without writing custom code.
 In particulr, the library checks if there is a constructor that accepts only one argument of type `string`. If the constructor exists, the value assigned to the argument is passed to the constructor. Some examples of types that you can use without writing custom code are `Guid` and `DateTime`.
