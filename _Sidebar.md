@@ -1,7 +1,7 @@
 # Navigation
 
 - Getting started
-  - Testing and QAP (Quality Assurance Plan)
+  - [Testing and QAP (Quality Assurance Plan)](https://github.com/interappconnectorproject/interappconnector/wiki/Testing-and-QAP-(Quality-Assurance-Plan))
 - Create Commands
   - [Command basics](https://github.com/interappconnectorproject/interappconnector/wiki/Command-basics)
   - [Command message types and outputs](https://github.com/interappconnectorproject/interappconnector/wiki/Command-message-types-and-outputs)
