@@ -133,4 +133,4 @@ A user guide is available in Wiki that use a comprehensive language and can be u
 - a description of the functionality
 - how to implement the functionality in the code
 - the exceptions that can be raised if the functionality is not used correctly
-- a practical examples
+- practical examples
