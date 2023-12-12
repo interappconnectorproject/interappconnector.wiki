@@ -80,16 +80,35 @@ If you try to execute the command with a wrong value, for example 150, you will 
 [10/12/2023 19:38:18] ERROR (3) : The value provided to argument score is not valid according to the validation procedure
 ```
 
-<!--
 
 # Define a custom error message
 
-The error mentioned above may not be very useful for a customer. For this reason, InterAppConnector provides the possiblity to define custom errors in order to give useful feedbacks and user friendly errors.
-In order to do this, you have to throw an exception in the validator code. It is suggested that you throw an `Exception` exception
+The error mentioned above may not be very useful for a customer. For this reason, from version 0.3.0, InterAppConnector provides the possiblity to define custom errors in order to give useful feedbacks and user friendly errors.
+In order to do this, you have to throw an exception in the validator code. You can choose the exception to be thrown.
 
 Let's assume that we want to inform the user that the value must be between 0 and 100. Edit the `ScoreValidator` class written above in this way
 
--->
+```csharp
+public class ScoreValidator : IValueValidator
+{
+    public object GetSampleValidValue()
+    {
+        return 52;
+    }
+
+    public bool ValidateValue(object value)
+    {
+        bool isValid = true;
+
+        if ((uint) value > 100)
+        {
+            throw new Exception("The value must be a number between 0 and 100");
+        }
+
+        return isValid;
+    }
+}
+```
 
 # Example
 
