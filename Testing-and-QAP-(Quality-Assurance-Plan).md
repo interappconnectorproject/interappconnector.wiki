@@ -74,7 +74,7 @@ Preview features are marked as preview, and are supported as standard one. Howev
 
 Tests are used to test the functionalities provided by the library and verify if all code branches are covered.
 
-There are two types of tests used in this application
+There are three types of tests used in this application
 
 - unit tests
 - functional tests
