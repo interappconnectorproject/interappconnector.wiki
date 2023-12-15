@@ -113,7 +113,7 @@ Follow these steps to complete this example:
         {
             public class FileReaderDataModel
             {
-                public string FileLocation { get; set; }
+                public string FileLocation { get; set; } = string.Empty;
                 public uint? LineNumbers { get; set; }
             }
         }
