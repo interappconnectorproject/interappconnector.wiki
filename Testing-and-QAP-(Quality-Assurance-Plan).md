@@ -21,16 +21,16 @@ The development stage is divided into two steps
 
 The process in order to ensure that the code written has a high level of quality is described below:
 
-1. Tests are run every time the code is changed. If some tests fails, the code is reviewed and corrected until all tests pass.
-2. When all tests pass a code coverage report is generated in order to check if the code coverage value is greater than the minimum value. This check is done manually. If the value is low, the code is reviewed and edited. and the process starts again from step 1
+1. Tests are run every time the code is changed. If a tests fails, the code is reviewed and corrected until all tests pass.
+2. When all tests pass a code coverage report is generated in order to check if the code coverage value is greater than the minimum value. This check is done manually. If the value is low, the code is reviewed and edited, and the process starts again from step 1
 3. If the value is acceptable, a local static code analysis is performed in order to determine the quality of the code. The tool used to perform this task is SonarQube community edition updated to the latest version. If the quality gate is less than A, the code is reviewed and edited. and the process starts again from step 1
-4. If the quality gate is A, a new pull request is created in order to check the code with SonarCloud. If the quality gate is less than A, the code is reviewed and edited. and the process starts again from step 1
+4. If the quality gate is A, a new pull request is created in order to check the code with SonarCloud. If the quality gate is lesser than A, the code is reviewed and edited. and the process starts again from step 1
 
 ## Build and publish stages
 
 When the commit is pushed to the repository, an automatic job is launched in order to build an publish the library to NuGet. The steps done in order to ensure that the library has a high level of quality are the following:
 
-1. The code is rebuilded in an isolated, brand-new Linux and Windows container. If the build fails, an error is raised and no artifact is generated
+1. The code is rebuilded in an isolated, brand-new Linux and Windows container. If the build fails, an error is raised and the artifact is not generated
 2. If the code is builded correctly, tests are run in the container in order to check if the library has the same behaviour in different operative systems. If tests fail, an error is raised and the library is not published
 3. If all tests pass, the library is published to Nuget and the job ends without errors
 
@@ -88,7 +88,7 @@ There are one or more tests for a specific functionality or method because they 
 - cases where there are some prerequisites not satisfied (if applicable)
 - cases that raise exceptions
 
-Integration tests are simple programs or functional tests that are useful to check if the library could be integrated in other projects or not and return an expected output. these programs are run automatically or manually and are also useful for code coverage. Case tests in integration tests are the same as other tests.
+Integration tests are simple programs or functional tests that are useful to check if the library could be integrated in other projects or not and return an expected output. These programs are run automatically or manually and are also useful for code coverage. Case tests in integration tests are the same as other tests.
 
 # Quality conditions
 
