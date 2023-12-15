@@ -81,9 +81,9 @@ Follow these steps to complete this example:
         {
             public class UserManagerDataModel
             {
-                public string UserCode { get; set; }
-                public string FileLocation { get; set; }
-                public string? Name { get; set; }
+                public string UserCode { get; set; } = string.Empty;
+                public string FileLocation { get; set; } = string.Empty;
+                public string Name { get; set; }
             }
         }
         ```
@@ -98,12 +98,12 @@ Follow these steps to complete this example:
         {
             public class UserManagerDataModel
             {
-                public string UserCode { get; set; }
-                public string FileLocation { get; set; }
+                public string UserCode { get; set; } = string.Empty;
+                public string FileLocation { get; set; } = string.Empty;
                 
                 [MandatoryForCommand(typeof(CreateUserCommand))]
                 [Alias("user")]
-                public string? Name { get; set; }
+                public string Name { get; set; }
             }
         }
         ```
