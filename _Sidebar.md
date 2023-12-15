@@ -15,3 +15,4 @@
   - [Use enumerations as argument](https://github.com/interappconnectorproject/interappconnector/wiki/Use-enumerations-as-argument)
   - [Use objects and structs as argument type](https://github.com/interappconnectorproject/interappconnector/wiki/Use-objects-and-structs-as-the-type-of-the-argument)
   - [Validate argument value before command execution](https://github.com/interappconnectorproject/interappconnector/wiki/Validate-argument-value-before-command-execution)
+  - [Customize the command example in command help ](https://github.com/interappconnectorproject/interappconnector/wiki/Customize-command-help-in-command-line-applications)
