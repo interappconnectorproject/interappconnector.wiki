@@ -47,72 +47,20 @@ In this example, you are creating a simple console application that prints an "H
 - A project library that contains the commands
 - A console application that will be used to call the command via cli
 
-For this example you are using Visual Studio 2022.
+In order to complete the example:
 
-1. Open Visual Studio, create a blank solution and name it HelloApplication. Choose the language version (.NET 6 or above) and choose a location for your solution (for example C:\SampleProjects)
-2. Create a new library project and call it HelloApplication.Library. Then follow the steps below to complete the class library
-
-    1. Add the InterAppConnector library as project reference
-    2. Rename Class1.cs to HelloCommand.cs
-    3. Replace the content of HelloCommand.cs with the code below
-
-        ```csharp
-        using InterAppConnector;
-        using InterAppConnector.Attributes;
-        using InterAppConnector.DataModels;
-        using InterAppConnector.Interfaces;
-
-        namespace HelloApplication.Library
-        {
-            [Command("hello", Description = "A simple hello world command")]
-            public class HelloCommand : ICommand<EmptyDataModel>
-            {
-                public string Main(EmptyDataModel arguments)
-                {
-                    return CommandOutput.Ok("Hello World");
-                }
-            }
-        }
-        ```
-
-3. Create a new console application project and name it HelloCommand.CLI. Then follow the steps below to complete the console application:
-
-    1. Add the InterAppConnector library as project reference
-    2. Add the HelloCommand.Library project as project reference
-    3. Replace the content of Program.cs with the code below (`CommandManager` and `InterAppConnector` are explained in detail in [Integration with console applications]() page)
-
-        ```csharp
-        using InterAppConnector;
-        using HelloApplication.Library;
-        using InterAppConnector.DataModels;
-
-        namespace HelloApplication.CLI
-        {
-            public class Program
-            {
-                static void Main(string[] args)
-                {
-                    CommandManager command = new CommandManager();
-                    command.AddCommand<HelloCommand, EmptyDataModel>();
-
-                    InterAppCommunication connector = new InterAppCommunication(command);
-                    connector.ExecuteAsInteractiveCLI(args);
-                }
-            }
-        }
-        ```    
-
-4. Build the solution (you can leave the debug mode if you want)
-5. Open the Command Prompt and go to the location of the executable. For instance, if you have placed your solution in C:\SampleProjects you can go to the executable by typing the above command
+1. Clone the https://github.com/interappconnectorproject/interappconnector-samples repository and open the solution BasicCommand available in basic folder
+2. Build the solution (you can leave the debug mode if you want)
+3. Open the Command Prompt and go to the location of the executable. For instance, if you have placed your solution in C:\SampleProjects you can go to the executable by typing the above command
 
     ```bash
-    cd C:\SampleProjects\HelloApplication\HelloApplication.CLI\bin\Debug\net6.0
+    cd C:\SampleProjects\BasicCommand\BasicCommand.CLI\bin\Debug\net6.0
     ``` 
-6. Type the executable name with the extension (for instance HelloApplication.CLI.exe). You should see an output similar to the one below
+4. Type the executable name with the extension (for instance BasicCommand.CLI.exe). You should see an output similar to the one below
     ```bash
     -------------------------------------------------------------------------------
 
-    HelloApplication.CLI 1.0.0.
+    BasicCommand.CLI 1.0.0.
 
     -------------------------------------------------------------------------------
     
@@ -121,7 +69,7 @@ For this example you are using Visual Studio 2022.
     - hello
     A simple hello world command
     ```
-7. Type the executable name with the extension (for instance HelloCommand.CLI.exe) followed by the verb hello. You should see a text in green silmilar like the one below
+5. Type the executable name with the extension (for instance BasicCommand.CLI.exe) followed by the verb hello. You should see a text in green silmilar like the one below
     ```bash
     [11/10/2023 23:50:34] SUCCESS (0) : Hello World
     ```
