@@ -16,3 +16,7 @@
   - [Use objects and structs as argument type](https://github.com/interappconnectorproject/interappconnector/wiki/Use-objects-and-structs-as-the-type-of-the-argument)
   - [Validate argument value before command execution](https://github.com/interappconnectorproject/interappconnector/wiki/Validate-argument-value-before-command-execution)
   - [Customize the command example in command help ](https://github.com/interappconnectorproject/interappconnector/wiki/Customize-command-help-in-command-line-applications)
+- Define rules
+  - [Rule basics](https://github.com/interappconnectorproject/interappconnector/wiki/Rule-basics)
+  - [Define rules when the argument is defined](https://github.com/interappconnectorproject/interappconnector/wiki/Argument-definition-rules)
+  - [Define rules when the argument is set](https://github.com/interappconnectorproject/interappconnector/wiki/Argument-setting-rules)
