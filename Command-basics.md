@@ -46,6 +46,8 @@ In this example, you are creating a simple console application that prints an "H
 
 - A project library that contains the commands
 - A console application that will be used to call the command via cli
+- A web application
+- A gui that uses MAUI
 
 In order to complete the example:
 

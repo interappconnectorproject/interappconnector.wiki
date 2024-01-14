@@ -67,100 +67,30 @@ This property is read-only, so you cannot change the value
 
 In this example, you are creating a simple file reader console application that reads the content of the file if exists, otherwise returns a custom error message
 
-For this example you are using Visual Studio 2022 and you are creating:
+For this example you are creating:
 
 - A project library that contains the commands
 - A console application that will be used to call the command via cli
+- A web application
+- A gui that uses MAUI
 
 For this example it is assumed that you have learned [what is a command and how to implement it](https://github.com/interappconnectorproject/interappconnector/wiki/Command-basics)
 
 Follow this steps to complete this example:
 
-
-1. Open Visual Studio, create a blank solution and name it FileReaderApplication. Choose the language version (.NET 6 or above) and choose a location for your solution (for example C:\SampleProjects)
-2. Create a new library project and call it FileReaderApplication.Library. Then follow the steps below to complete the class library
-
-    1. Add the InterAppConnector library as project reference
-    2. Rename Class1.cs to ReadCommand.cs
-    3. Replace the content of ReadCommand.cs with the code below
-
-        ```csharp
-        using InterAppConnector;
-        using InterAppConnector.Attributes;
-        using InterAppConnector.DataModels;
-        using InterAppConnector.Interfaces;
-
-        namespace FileReaderApplication.Library
-        {
-            [Command("read", Description = "Read the content of the file")]
-            public class ReadCommand : ICommand<EmptyDataModel>
-            {
-                public string Main(EmptyDataModel arguments)
-                {
-                    string filePath = Path.Combine(Path.GetFullPath("."), "testfile.txt");
-                    string output;
-                    CommandOutput.Info("Checking if the file " + filePath + " exists");
-                    if (File.Exists(filePath))
-                    {
-                        CommandOutput.Info("The file " + filePath + " exists. Reading its content");
-                        output = CommandOutput.Ok(File.ReadAllText(filePath));
-                    }
-                    else
-                    {
-                        output = CommandOutput.Error("Cannot read the content of the file in " + filePath + ". File is not accessible or does not exist");
-                    }
-                    return output;
-                }
-            }
-        }
-        ```
-
-3. Create a new console application project and name it FileReaderApplication.CLI. Then follow the steps below to complete the console application:
-
-    1. Add the InterAppConnector library as project reference
-    2. Add the FileReaderApplication.Library project as project reference
-    3. Replace the content of Program.cs with the code below (`CommandManager` and `InterAppConnector` are explained in detail in [Integration with console applications]() page)
-
-        ```csharp
-        using InterAppConnector;
-        using FileReaderApplication.Library;
-        using InterAppConnector.DataModels;
-        using InterAppConnector.Enumerations;
-
-        namespace FileReaderApplication.CLI
-        {
-            public class Program
-            {
-                static void Main(string[] args)
-                {
-                    CommandManager command = new CommandManager();
-                    command.AddCommand<ReadCommand, EmptyDataModel>();
-
-                    InterAppCommunication connector = new InterAppCommunication(command);
-                    connector.ErrorMessageEmitted += Connector_ErrorMessageEmitted;
-                    connector.ExecuteAsInteractiveCLI(args);
-                }
-
-                private static void Connector_ErrorMessageEmitted(CommandExecutionMessageType messageStatus, int exitCode, object message)
-                {
-                    Console.WriteLine("This is a custom error that replaces the standard one");
-                }
-            }
-        }
-        ```    
-
-4. Build the solution (you can leave the debug mode if you want)
-5. Open the Command Prompt and go to the location of the executable. For instance, if you have placed your solution in C:\SampleProjects you can go to the executable by typing the above command
+1. Clone the https://github.com/interappconnectorproject/interappconnector-samples repository and open the solution BasicCommandOutputEvents available in basic folder
+2. Build the solution (you can leave the debug mode if you want)
+3. Open the Command Prompt and go to the location of the executable. For instance, if you have placed your solution in C:\SampleProjects you can go to the executable by typing the above command
 
     ```bash
-    cd C:\SampleProjects\FileReaderApplication\FileReaderApplication.CLI\bin\Debug\net6.0
+    cd C:\SampleProjects\BasicCommandOutputEvents\BasicCommandOutputEvents.CLI\bin\Debug\net6.0
     ``` 
-6. Type the executable name with the extension (for instance FileReaderApplication.CLI.exe). You should see an output similar to the one below
+4. Type the executable name with the extension (for instance BasicCommandOutputEvents.CLI.exe). You should see an output similar to the one below
 
     ```bash
     ------------------------------------------------------------------------------
 
-    FileReaderApplication.CLI 1.0.0.0
+    BasicCommandOutputEvents.CLI 1.0.0.0
 
     ------------------------------------------------------------------------------
 
@@ -170,19 +100,19 @@ Follow this steps to complete this example:
     Read the content of the file
     ```
 
-7. Type the executable name with the extension (for instance ReadCommand.CLI.exe) followed by the verb read. You should see an output similar to the one below
+5. Type the executable name with the extension (for instance ReadCommand.CLI.exe) followed by the verb read. You should see an output similar to the one below
 
     ```bash
-    [11/10/2023 23:50:34] INFO (2) : Checking if the file C:\SampleProjects\FileReaderApplication\FileReaderApplication.CLI\bin\Debug\net6.0\testfile.txt exists
+    [11/10/2023 23:50:34] INFO (2) : Checking if the file C:\SampleProjects\BasicCommandOutputEvents\BasicCommandOutputEvents.CLI\bin\Debug\net6.0\testfile.txt exists
     This is a custom error that replaces the standard one
     ```
     
-8. Create the file testfile.txt in the same directory of the executable
-9. Write a string in the file created at step 8, for example "This a text inside the file"
-10. Retype the ommand describe at step 7. You should see an output similar to the one below
+6. Create the file testfile.txt in the same directory of the executable
+7. Write a string in the file created at step 8, for example "This a text inside the file"
+8. Retype the ommand describe at step 7. You should see an output similar to the one below
 
     ```bash
-    [11/10/2023 23:50:34] INFO (2) : Checking if the file C:\SampleProjects\FileReaderApplication\FileReaderApplication.CLI\bin\Debug\net6.0\testfile.txt exists
-    [11/10/2023 23:50:34] INFO (2) : The file C:\SampleProjects\FileReaderApplication\FileReaderApplication.CLI\bin\Debug\net6.0\testfile.txt exists. Reading its content
+    [11/10/2023 23:50:34] INFO (2) : Checking if the file C:\SampleProjects\BasicCommandOutputEvents\BasicCommandOutputEvents.CLI\bin\Debug\net6.0\testfile.txt exists
+    [11/10/2023 23:50:34] INFO (2) : The file C:\SampleProjects\BasicCommandOutputEvents\BasicCommandOutputEvents.CLI\bin\Debug\net6.0\testfile.txt exists. Reading its content
     [11/10/2023 23:50:34] SUCCESS (0) : This a text inside the file
     ```
