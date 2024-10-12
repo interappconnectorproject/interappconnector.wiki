@@ -74,7 +74,7 @@ The main difference between the overloads is that one method accept a property (
 Specialized rules are associated to an attribute, and they are very useful if you want to define a behaviour for a rule that has a specific attribute.
 
 Let's assume you have created an attribute called `MyCustomAttribute` and you want to define a rule.
-In order to define a specific rule, you have to use a class that implements the `IArgumentDefinitionRule<ParameterType>` interface, as showed in the code below
+In order to define a specific rule, you have to use a class that implements the `IArgumentSettingRule<ParameterType>` interface, as showed in the code below
 
 ```csharp
 public class GenericRule : IArgumentSettingRule<MyCustomAttributeAttribute>

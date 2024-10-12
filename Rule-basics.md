@@ -9,9 +9,9 @@ From version 0.4.0, rules are used to extend the functionalities of the library.
 
 A rule is a feature that extends the functionalities of the library. It is based on the attributes and types given to the arguments. If you don't know the concept of argument used by the library, see [what is an argument and how to define it](https://github.com/interappconnectorproject/interappconnector/wiki/Argument-definition-basics)
 
-Each argument is described in a class, `ParameterDescriptor`, that contains all informations regarding the argument. These informations are taken from the attributes and the type of the property
+Each argument is described in a class, `ParameterDescriptor`, that contains all information regarding the argument. These information are taken from the attributes and the type of the property
 
-It is possible to decide if a rule should be executed or not, but it is not possible to define the order of execution, so it is strongly suggested that there are no dependencies between rules in order to avoid unexpected behaviours.
+It is possible to decide if a rule should be executed or not, but it is not possible to define the order of execution, so it is strongly suggested that there aren't dependencies between rules in order to avoid unexpected behaviours.
 Moreover, take in mind that the first rules evaluated are the rules defined into the library, and then the rules defined by the user. The user rules are evaluated only for the arguments that require a user rule.
 
 If an argument has a type created by the user or contains an attribute defined in another library, InterAppConnector will automatically check and evaluate the rules contained in these user libraries
