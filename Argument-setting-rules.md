@@ -114,7 +114,7 @@ public class GenericRule : IArgumentSettingRule<MyCustomAttributeAttribute>
 In particular, you can see that there are three main methods that have two overloads (for a total of six methods)
 
 - `IsRuleEnabledInArgumentSetting` is executed always and define if the rule should be executed or not
-- `SetArgumentValueIfTypeExists` is executed if the type or the attrbute exists and the rule is enabled
+- `SetArgumentValueIfTypeExists` is executed if the type or the attribute exists and the rule is enabled
 - `SetArgumentValueIfTypeDoesNotExist` is executed only if the attribute or the type is not present and if the rule is enabled
 
 The main difference between the overloads is that one method accept a property (the method with `PropertyInfo`) and the other accept a field (the method with `FieldInfo`)
