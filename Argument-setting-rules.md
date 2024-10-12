@@ -24,7 +24,7 @@ You can create two types of argument rules:
 Generic rules are not associated to any attribute, and they are very useful if you want to define a generic rule for an object.
 You may need to define an argument that does not have any specific attribute, but you have to associate some specific tasks or add some functionalities. Generic rules helps to cover this case.
 
-In order to define a generic rule, you have to use a class that implements the `IArgumentDefinitionRule` interface, as showed in the code below
+In order to define a generic rule, you have to use a class that implements the `IArgumentSettingRule` interface, as showed in the code below
 
 ```csharp
 public class GenericRule : IArgumentSettingRule
